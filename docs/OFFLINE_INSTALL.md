@@ -17,14 +17,15 @@
 ---
 
 ## 2. 离线安装 APK
-
+  - **进入设置 USB HOST设置，调成设备模式使用双公头A口数据线连接笔记本电脑和车机**
 ### 2.1 卸载旧版本（若存在）
 
-如果车机此前安装过原版 `DiPlay`（`com.shihab.diplay`）或旧版 `NiPlay-Bridge`（不同签名证书的 `com.kdd.wisdomeyes`），必须先卸载再安装：
+如果车机此前安装过原版 `DiPlay`（`com.shihab.diplay`）必须先卸载再安装：
 
 ```bash
 adb uninstall com.shihab.diplay
 adb uninstall com.kdd.wisdomeyes
+adb shell "rm -rf /data/data/com.shihab.diplay /data/user/0/com.shihab.diplay"
 ```
 
 > 若电脑端存在多个 ADB 设备或无序列号设备，可先运行 `adb devices -l` 查看 `transport_id`，并使用 `adb -t <id> ...` 指定目标车机。
@@ -70,7 +71,11 @@ adb install NiPlay-v0.2.46-t32.7-trim2-nissan-t32.apk
 ---
 
 ## 4. 离线源码编译说明（可选）
-
+如果需要可以禁用一些系统组件，运行更丝滑
+```bash
+adb.exe shell "pm disable com.hsae.d531mc.logservice; pm disable com.szlanyou.appstore; pm disable com.szlanyou.appstoreupdate; am force-stop com.hsae.d531mc.logservice; am force-stop com.szlanyou.appstore; am force-stop com.szlanyou.appstoreupdate"
+```
+将 window_animation_scale、transition_animation_scale、animator_duration_scale 设为 0（或 0.5），减少双核 CPU 和 GPU 的动画渲染开销。
 如需自行从源码离线编译 Release APK，请准备以下本地文件（均已加入 `.gitignore`，不会提交到仓库）：
 
 1. **`local.properties`**：配置本地 Android SDK 路径，例如：
