@@ -1,7 +1,7 @@
 # NiPlay / DiPlay Legacy Android（奇骏 X-Trail T32 车机优化版）
 
 [简体中文](README.md) · [English](docs/README.en.md) · [离线安装与 ADB 配置指南](docs/OFFLINE_INSTALL.md)
-
+> - **此版全程使用Qoder +Gemini API和Work Buddy实现，只提了需求AI自动修改编译的，本人完全不会安卓编程。**：
 > - **当前精简专版说明（NiPlay `v0.2.46-t32.7-trim2`）**：
 > - **应用名称与包名**：应用显示名称为 **NiPlay**，包名为 `com.kdd.wisdomeyes`（可直接显示在日产航盛 NTDA3 原车桌面，无需额外 Bridge 壳应用）。
 > - **精简范围**：仅保留 **USB 有线 CarPlay**，已清理界面中的 Wi-Fi、蓝牙配对、热点、比亚迪 HUD/仪表及非 `en`/`zh-rCN` 语言资源，原生库仅保留 `armeabi-v7a`。
