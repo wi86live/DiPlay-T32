@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [离线安装与 ADB 配置指南](docs/OFFLINE_INSTALL.md)
 
-> **当前精简专版说明（NiPlay `v0.2.46-t32.7-trim2`）**：
+> - **当前精简专版说明（NiPlay `v0.2.46-t32.7-trim2`）**：
 > - **应用名称与包名**：应用显示名称为 **NiPlay**，包名为 `com.kdd.wisdomeyes`（可直接显示在日产航盛 NTDA3 原车桌面，无需额外 Bridge 壳应用）。
 > - **精简范围**：仅保留 **USB 有线 CarPlay**，已清理界面中的 Wi-Fi、蓝牙配对、热点、比亚迪 HUD/仪表及非 `en`/`zh-rCN` 语言资源，原生库仅保留 `armeabi-v7a`。
 > - **图标与车辆默认配置**：桌面图标采用定制 `NiPlay` 图标，CarPlay 车辆默认图标采用 `NISSAN` 图标，默认 OEM 名称为 `Nissan`。
@@ -10,7 +10,7 @@
 >
 ---
 
-
+---
 > **上游版本与来源说明**：
 > - 原始上游项目：[shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay)（基于 `xcertplay` GPL-3.0 与 `DiAuto` AGPL-3.0 界面设计）。
 > - 本分支基于 `DiPlay-Legacy-Android-T32` **`v0.2.46-t32.7`**（`7c0d804`）进行精简与定制优化。
