@@ -8,6 +8,9 @@
 > - **图标与车辆默认配置**：桌面图标采用定制 `NiPlay` 图标，CarPlay 车辆默认图标采用 `NISSAN` 图标，默认 OEM 名称为 `Nissan`。
 > - **离线安装与无障碍授权**：详见 [离线安装与 ADB 配置指南](docs/OFFLINE_INSTALL.md)。
 >
+---
+
+
 > **上游版本与来源说明**：
 > - 原始上游项目：[shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay)（基于 `xcertplay` GPL-3.0 与 `DiAuto` AGPL-3.0 界面设计）。
 > - 本分支基于 `DiPlay-Legacy-Android-T32` **`v0.2.46-t32.7`**（`7c0d804`）进行精简与定制优化。
