@@ -1,6 +1,6 @@
 # NiPlay / DiPlay Legacy Android（奇骏 X-Trail T32 车机优化版）
 
-[简体中文](README.md) · [English](README.en.md) · [离线安装与 ADB 配置指南](docs/OFFLINE_INSTALL.md)
+[简体中文](README.md) · [English](docs/README.en.md) · [离线安装与 ADB 配置指南](docs/OFFLINE_INSTALL.md)
 
 > - **当前精简专版说明（NiPlay `v0.2.46-t32.7-trim2`）**：
 > - **应用名称与包名**：应用显示名称为 **NiPlay**，包名为 `com.kdd.wisdomeyes`（可直接显示在日产航盛 NTDA3 原车桌面，无需额外 Bridge 壳应用）。
@@ -21,7 +21,7 @@
 > 主要验证与优化对象是 **日产奇骏**——实测机型为 **2020 款奇骏**，车机为
 > **HSAE 航盛 `NTDA3_BOARD_S02` / Android 4.4.3 (API 19) / 32 位 freescale sabresd（`NTDA3_P350`）**，
 > 搭配 iPhone（实测 iPhone 14 Pro / iOS 27.0）通过 USB 有线连接 CarPlay。
-> 本仓库围绕该车型持续优化，针对奇骏的改动已随 **v0.2.46-t32.2** 发布（逐项见 [更新说明](docs/RELEASE-NOTES-NEXT.md) 与 [CHANGELOG](CHANGELOG.md)）。
+> 本仓库围绕该车型持续优化，针对奇骏的改动已随 **v0.2.46-t32.2** 发布（逐项见 [更新说明](docs/RELEASE-NOTES-NEXT.md) 与 [CHANGELOG](docs/CHANGELOG.md)）。
 >
 > 本项目基于开源项目 [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay) 进行深度兼容与重构。
 >
