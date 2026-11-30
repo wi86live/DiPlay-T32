@@ -1,119 +1,166 @@
-# NiPlay / DiPlay Legacy Android — X-Trail (T32) head-unit optimization
+# NiPlay / DiPlay Legacy Android（奇骏 X-Trail T32 车机优化版）
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Offline Install Guide (zh-CN)](docs/OFFLINE_INSTALL.md)
+[简体中文](README.md) · [English](README.en.md) · [离线安装与 ADB 配置指南](docs/OFFLINE_INSTALL.md)
 
-> **Current Trimmed Build (NiPlay `v0.2.46-t32.7-trim2`):**
-> - **App Name & Package ID:** Displayed as **NiPlay** with `applicationId` `com.kdd.wisdomeyes` (appears directly on the Nissan HSAE NTDA3 stock launcher without a bridge app).
-> - **Trimmed Scope:** USB wired CarPlay only; Wi-Fi/Bluetooth pairing UI, hotspot UI, BYD HUD/cluster integrations, non-`en`/`zh-rCN` locales, and unused sample modules have been removed, keeping `armeabi-v7a` native libraries.
-> - **Icons & Default Vehicle Label:** Uses custom `NiPlay` launcher icon, `NISSAN` CarPlay vehicle icon, and `"Nissan"` default OEM label.
-> - **Upstream Attribution:** Based on [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay) (GPL-3.0 `xcertplay` / AGPL-3.0 `DiAuto` UI) and `DiPlay-Legacy-Android-T32` **`v0.2.46-t32.7`** (`7c0d804`).
-
-> **Third-party listing:** This build is listed in the third-party versions directory on the [DiPlay official website](https://diplay.org).
-
-> **This repository is the X-Trail (chassis code T32) head-unit optimization build.**
-> Its verification and optimization target is the **Nissan X-Trail (奇骏, chassis T32)**: tested on a **2020 X-Trail** whose head unit is a
-> **Hangsheng HSAE `NTDA3_BOARD_S02` / Android 4.4.3 (API 19) / 32-bit freescale sabresd (`NTDA3_P350`)** with an iPhone
-> (tested: iPhone 14 Pro / iOS 27.0) connected over wired USB CarPlay. X-Trail-specific changes shipped in **v0.2.46-t32.2**;
-> item-by-item notes are in [release notes](docs/RELEASE-NOTES-NEXT.md) and the [CHANGELOG](CHANGELOG.md).
+> - **当前精简专版说明（NiPlay `v0.2.46-t32.7-trim2`）**：
+> - **应用名称与包名**：应用显示名称为 **NiPlay**，包名为 `com.kdd.wisdomeyes`（可直接显示在日产航盛 NTDA3 原车桌面，无需额外 Bridge 壳应用）。
+> - **精简范围**：仅保留 **USB 有线 CarPlay**，已清理界面中的 Wi-Fi、蓝牙配对、热点、比亚迪 HUD/仪表及非 `en`/`zh-rCN` 语言资源，原生库仅保留 `armeabi-v7a`。
+> - **图标与车辆默认配置**：桌面图标采用定制 `NiPlay` 图标，CarPlay 车辆默认图标采用 `NISSAN` 图标，默认 OEM 名称为 `Nissan`。
+> - **离线安装与无障碍授权**：详见 [离线安装与 ADB 配置指南](docs/OFFLINE_INSTALL.md)。
 >
-> This project is modified from [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay) with deep compatibility refactoring.
+---
+
+---
+> **上游版本与来源说明**：
+> - 原始上游项目：[shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay)（基于 `xcertplay` GPL-3.0 与 `DiAuto` AGPL-3.0 界面设计）。
+> - 本分支基于 `DiPlay-Legacy-Android-T32` **`v0.2.46-t32.7`**（`7c0d804`）进行精简与定制优化。
+
+> **第三方版本收录：** 本版本已收录于 [DiPlay 官网](https://diplay.org) 的第三方版本列表。
+
+> **本仓库定位：奇骏（X-Trail，底盘代号 T32）车机的优化版本。**
+> 主要验证与优化对象是 **日产奇骏**——实测机型为 **2020 款奇骏**，车机为
+> **HSAE 航盛 `NTDA3_BOARD_S02` / Android 4.4.3 (API 19) / 32 位 freescale sabresd（`NTDA3_P350`）**，
+> 搭配 iPhone（实测 iPhone 14 Pro / iOS 27.0）通过 USB 有线连接 CarPlay。
+> 本仓库围绕该车型持续优化，针对奇骏的改动已随 **v0.2.46-t32.2** 发布（逐项见 [更新说明](docs/RELEASE-NOTES-NEXT.md) 与 [CHANGELOG](CHANGELOG.md)）。
 >
-> **Scope difference with upstream**:
-> - Upstream DiPlay supports **Android 7.0+ (API 24)** in latest releases, primarily targeting modern 64-bit platforms.
-> - This project focuses on **Android 4.4 KitKat (API 19) through Android 6.0**, as well as legacy 32-bit automotive hardware architectures (`armeabi-v7a`, `x86`, Allwinner T3, MediaTek, AC8227L), low-level Linux usbfs driver hardening, and proprietary Bluetooth stacks (e.g., Hangsheng HSAE for Dongfeng Nissan, **including the X-Trail**).
+> 本项目基于开源项目 [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay) 进行深度兼容与重构。
 >
-> Upstream project: https://github.com/shihabal3amri/DiPlay
+> **关于与上游原版的定位差异**：
+> - 上游原项目在最新版本已向下适配至 **Android 7.0+ (API 24)**，主要面向 64 位及较新版本的车机系统。
+> - 本项目致力于补充 **Android 4.4 KitKat (API 19) 至 Android 6.0** 这一区间的极老车机市场，以及全志 T3、联发科 MTK、AC8227L、Intel x86 等 **32 位老旧芯片与定制 ROM**，并对日产航盛等专有蓝牙车机（**含奇骏**）提供深度定制兼容。
+>
+> 上游原项目地址：https://github.com/shihabal3amri/DiPlay
 
-> **Trademark notice / 商标声明:** This is an independent third-party open-source project, not affiliated with, endorsed by, or authorized by Nissan Motor Co., Ltd., Dongfeng Nissan (东风日产) or their affiliates. NISSAN, X-Trail and 奇骏 are trademarks of their respective owners, referenced here only to describe vehicle and head-unit compatibility. CarPlay and its icon belong to Apple Inc.
+> **商标声明：** 本项目为独立第三方开源项目，与日产自动车株式会社、东风日产汽车销售有限公司及其关联公司**无任何关联**，未获其授权或背书。NISSAN、X-Trail、奇骏均为各自权利人的注册商标，此处仅用于说明适配车型与车机硬件。CarPlay 及其图标为 Apple Inc. 的商标。
 
-**CarPlay for the Nissan X-Trail and other compatible legacy Android head units.** Wired and wireless, with the familiar DiAuto interface. Independent app: `com.shihab.diplay`. The upstream's BYD support stays in the code, but **this repository is verified and optimized for the X-Trail**.
+为**日产奇骏**及其他兼容的老旧 Android 车机提供有线（USB）及无线 CarPlay 互联支持，内置熟悉的 DiAuto 风格界面。独立应用包名：`com.shihab.diplay`。上游对比亚迪等车型的适配随代码保留，但**本仓库的验证与优化以日产奇骏为准**。
 
-> **Support scope:** This repository focuses on the **Nissan X-Trail** head unit; the upstream's BYD support remains in the code but is not the target of its verification or optimization. Other brands may work, but they are unsupported here and there are no plans to add support or fix brand-specific incompatibilities.
+**最新版本：v0.2.46-t32.2**（versionCode 69，2026-10-15 发布）
+- 下载：[Release](https://github.com/winkinwong/DiPlay-Legacy-Android-T32/releases/tag/v0.2.46-t32.2)（APK 16,179,722 字节，SHA-256 `ccdef79e1138950830cbedfebeff37e2a5cc1cc08ef17f994c3bfa7a12327fb1`，v1+v2 签名）
+- 与 v0.2.46-t32.1 同签名，可直接覆盖升级；从原作者旧版（证书不同）升级需先卸载旧版
 
-[Upstream website](https://shihabal3amri.github.io/DiPlay/) · [This fork's release v0.2.46-t32.2](https://github.com/winkinwong/DiPlay-Legacy-Android-T32/releases/tag/v0.2.46-t32.2) · [Report a problem](https://github.com/winkinwong/DiPlay-Legacy-Android-T32/issues/new/choose)
+**验证边界：最低安装版本不等于真机连接保证。** 当前 T3 / Android 4.4 适配基于 API 19 软件检查和模拟器专项测试；尚未完成该 T3 车机与 iPhone 15 Pro / iOS 26.6 的 USB、蓝牙、热点、画面、声音和触控全链路验证。内置实验性附件身份的本地签名成功，也不等于 iPhone 必然认可它。专项结果见 [T3 验证记录](docs/T3-ANDROID44-VALIDATION.md)。
 
-**Latest release:** **v0.2.46-t32.2** (versionCode 69, published 2026-10-15) — APK 16,179,722 bytes, SHA-256 `ccdef79e1138950830cbedfebeff37e2a5cc1cc08ef17f994c3bfa7a12327fb1`, v1+v2 signed with this fork's certificate (`t32-key0`). It overinstalls on v0.2.46-t32.1 (same certificate); uninstall any older fork or the original author's build first (different certificates).
+**奇骏验证现状**（2026-10 实车，iPhone 14 Pro / iOS 27.0）：**USB 有线连接日常可用**；视频帧解密走 Conscrypt 原生实现（1.2–5.9ms/帧、3.5–23.7 MB/s）；退出 CarPlay 后进程崩溃、视频启动黑屏已修复；iAP2 静默误复位修复已由上游作者移植进官方 v0.2.63（`port(winkinwong)`）。**已知限制**：无线（蓝牙）连接尚未实机测试；触摸滑动有可感知延迟（iPhone 渲染＋i.MX6 硬件解码管线地板，应用侧已最优，降低显示分辨率是目前唯一杠杆）。问题报告与讨论见 [issue #134](https://github.com/programmerguohuajing/DiPlay-Legacy-Android/issues/134)。
 
-**On-car verification (2026-10, 2020 X-Trail / HSAE NTDA3 / Android 4.4.3 / iPhone 14 Pro / iOS 27):** wired USB is daily usable; frame decryption runs on the bundled Conscrypt native implementation (1.2–5.9 ms/frame, 3.5–23.7 MB/s); the exit-session process crash and startup black screen are fixed; the iAP2 peer-silence fix was ported into the official upstream v0.2.63 by the upstream author (`port(winkinwong)`). **Known limits:** wireless (Bluetooth) is **not yet car-tested**; touch latency is a hardware floor (iPhone rendering + i.MX6 decode pipeline — lowering the display resolution is the only lever); the iPod auto-stop is experimental and off by default.
+---
 
-![DiPlay home](site/assets/home.png)
+## 针对奇骏（X-Trail T32）车机的优化（已随 v0.2.46-t32.2 发布）
 
-## Optimizations for the X-Trail (T32) head unit (shipped in v0.2.46-t32.2)
+> 以下改动已随 **v0.2.46-t32.2** 发布；逐项记录见 [docs/RELEASE-NOTES-NEXT.md](docs/RELEASE-NOTES-NEXT.md)，
+> 对应的问题报告见 [issue #134](https://github.com/programmerguohuajing/DiPlay-Legacy-Android/issues/134)。
+> 验证方式：**实车验证**（USB 有线日常可用）＋**离线证据**（单元测试 2137 个全过、日志回放、微基准、完整 CI）。
 
-> These changes shipped in **v0.2.46-t32.2**; item-by-item notes are in [release notes](docs/RELEASE-NOTES-NEXT.md); the report behind them is [issue #134](https://github.com/programmerguohuajing/DiPlay-Legacy-Android/issues/134).
-> They are verified **on the car** (wired USB daily usable) **and offline** — 2,137 unit tests, log replay, micro-benchmarks and the full CI command. Wireless is not yet car-tested.
-
-| Problem | What it looked like on the X-Trail | What this repository changes |
+| 问题 | 奇骏上的表现 | 本仓库的优化 |
 | :--- | :--- | :--- |
-| **Stuttering video** | 9–91 ms of decryption per frame (`decryptAvgUs` in the logs), dropped frames | Android 4.4 has no system ChaCha20-Poly1305, so every frame fell back to BouncyCastle's **pure-Java** decryption. The cipher now prefers the platform implementation and falls back to the **bundled Conscrypt native** one (9.1× faster for the same code path in an offline benchmark). |
-| **Lost crash evidence** | A crashed run exported a report with no `FATAL` line, so no stack could ever be obtained | A multi-line stack was handed to the redactor as one line, and the redactor drops any line containing a newline. Lines are now redacted individually, a durable crash record is kept on disk (**survives a restart**), and the report gained a `Durable crash record` section. |
-| **Settings overlay crash** | DiPlay died after opening and closing the settings overlay a few times | Rebuilding the settings menu cast the previous menu's parent to a `ViewGroup`; when it had been detached that threw out of the gesture handler. The rebuilt menu is now re-attached safely. |
-| **Control channel stalls** | Needed a cable replug to recover | That guard watched iAP2 control frames only. On the X-Trail the iPhone sends none for minutes while AirPlay keeps streaming, so the 90 s reset tore down a **healthy** session. The reset now also requires AirPlay media to have gone quiet, and it logs that it kept the link. |
-| **Broken diagnostics** | `decryptMBps` always read 0 | Integer division truncated every throughput below 1 MB/s. It now reports two decimals, and the report gained a `Frame cipher:` line naming the implementation actually in use. |
-| **Manual MAC entry for iPhone choice** | On head units that hide the framework Bluetooth adapter (HSAE MCU), "Choose iPhone" fell back to typing the Bluetooth MAC by hand | The vendor AnwPhoneLink service is queried for the MCU's paired devices (read-only Binder transaction, 5 s timeout); a non-empty list is shown for picking, with manual entry kept as the fallback |
-| **iPod service grabs the USB interface** | com.hsae.ipod had to be force-stopped by hand before every USB CarPlay connect | Experimental setting "Stop iPod service on USB": the service is stopped automatically when an iPhone is found (`am force-stop` on rooted units, `killBackgroundProcesses` otherwise); off by default, applies at the next USB connection |
+| **画面卡顿** | 视频解密每帧 9–91 ms（`decryptAvgUs` 实测），画面掉帧 | Android 4.4 无系统级 ChaCha20-Poly1305，原先每帧回退到 BouncyCastle **纯 Java 解密**；现改为平台实现优先、失败时用**打包内 Conscrypt 的原生实现**（离线基准同代码路径快 9.1×） |
+| **崩溃取证失效** | 崩溃后导出的报告里 `FATAL` 恒为空，拿不到堆栈 | 多行崩溃堆栈被日志脱敏环节整条丢弃 → 改为逐行脱敏；新增持久化崩溃记录（**重启后仍可导出**），报告中增加 `Durable crash record` 段落 |
+| **三指下拉设置闪退** | 反复进出设置面板后「终止运行」 | 设置面板重建时对父容器的强转会抛 `NullPointerException`（位于手势处理器内）→ 改为安全解析并重新挂载；同时修复崩溃堆栈无法落盘的问题 |
+| **控制通道偶发卡死/断流** | 需重插数据线才能恢复 | 该防护只看 iAP2 控制帧；奇骏上 iPhone 可静默 90 秒而视频仍在正常传输，于是**被误判为链路死亡而拆掉正常会话** → 现在仅当 AirPlay 媒体**同样静默**才复位，并输出取证日志 |
+| **诊断指标缺陷** | 报告里 `decryptMBps` 恒为 0 | 整数除法把低于 1 MB/s 的吞吐截断成 0 → 改为保留两位小数；报告新增 `Frame cipher:` 行，标明实际使用的解密实现 |
+| **选择 iPhone 需手填 MAC** | 框架蓝牙适配器被隐藏的车机（航盛 MCU）上「选择 iPhone」只能手动输入蓝牙地址 | 通过厂商 AnwPhoneLink 服务查询 MCU 已配对设备（只读 Binder 事务，5 秒超时），列表非空时直接点选；服务不可达或列表为空回退手动输入 |
+| **iPod 服务抢占 USB** | 每次 USB 连 CarPlay 前需手动强制停止 com.hsae.ipod | 实验性设置「USB 连接时自动停止 iPod 服务」：发现 iPhone 时自动停止（root 用 `am force-stop`，非 root 回退 `killBackgroundProcesses`），默认关闭，下次 USB 连接生效 |
 
-**Checked, no code change needed:** the "no sound" report was reconciled against the full log — the app's data path was healthy (a continuous 105 s 48 kHz media stream, zero write errors, zero underruns), so it is a head-unit audio-source routing issue, matching the upstream author's conclusion in the issue.
+**已核查、不涉及代码改动的问题**：音频无声经完整日志复核为**车机音频源路由侧**问题（应用侧数据链路健康：连续 105 秒 48 kHz 媒体流、0 写错误、0 欠载），与上游作者在 issue 中的结论一致。
 
-## Inherited from upstream 0.2.14
+---
 
-Install on the **car**, not the iPhone. No jailbreak, dongle, Mac, account or authentication server is required for use. Core CarPlay does not require ADB; optional dashboard, battery, wheel-speed and parked-video features do. Your head unit must permit APK installation. **This repository builds with minSdk 19 (Android 4.4)**, so legacy head units such as the X-Trail's can install it; individual wireless features still need a recent enough Android version (car hotspot Android 9+, Wi-Fi Direct Android 10+), and some use a firmware-dependent legacy path — see [Android 9 Wi-Fi Direct](docs/ANDROID9_WIFI_DIRECT.md). Android 10+ verifies its negotiated group frequency.
+## 核心改进与特性
 
-- Wired USB and wireless CarPlay with local authentication.
-- BYD HUD navigation with arrows, distance and street names on verified firmware.
-- Car hotspot support, improved audio buffering and saved receive diagnostics.
-- Automatic address discovery, fixed-channel Wi-Fi fallbacks and successful-configuration memory.
-- Icon/text size, resolution and frame rate; applying a display change reconnects CarPlay.
-- Local diagnostic export. Reports are sent only if you choose to share them.
-- Separate installation alongside DiAuto. Run one projection app at a time.
-- Legacy Android fallbacks for media keys, notification/services, USB configuration and requests, audio/video codecs, multidex and Java library APIs.
+相比上游原版（主要面向 Android 7.1+ 及现代 64 位平台），本项目针对老车机进行了全方位底层加固与重构：
 
-This is **not an Apple-certified product**. The APK bundles an experimental accessory identity recovered from public Carlinkit firmware, not a newly provisioned MFi identity for DiPlay. A bundled private key is extractable. Acceptance after future iOS updates, reliability across head units and suitability of that identity for general distribution are unresolved. This release invites community testing; it is not a guarantee of universal compatibility.
+### 1. 深度适配低版本 Android 系统 (Android 4.4 ~ Android 7.0)
+- **系统门槛下探至 Android 4.4 (API 19)**：为基础运行路径增加旧版实现与 API 判断。仅在高版本可用的实验性功能不会因此获得低版本硬件支持：
+  - 修复 Android 7.0 以下因 `Configuration.locales` 引发的 `NoSuchFieldError` 启动闪退。
+  - 修复 Android 6.0 以下因调用 `Context.getSystemService(Class)` 引发的 `NoSuchMethodError` 闪退。
+  - 修复 Android 5.0 以下 `Theme.Material` 主题缺失导致的膨胀异常，回退兼容 Holo 主题。
+  - 修复无 `BluetoothLeScanner` 低版本系统的蓝牙扫描，支持手动输入蓝牙 MAC 地址连接。
+  - 修复非比亚迪 AOSP 老车机音频通道（默认 stream 14 异常，自适应降级为标准 STREAM_MUSIC）。
 
-Earlier releases were tested on the development DiLink5.1 car: live windshield guidance and street names work, Car hotspot now starts CarPlay, and Wi-Fi Direct performance is substantially improved. Occasional audio cutouts remain and are deferred to a later update. The floating-map test build was installed on the development DiLink 5.1 car; feedback led to the pinch corrections in 0.2.9. Earlier wheel-speed and video contributions were tested on a BYD Tang with DiLink 5.0 and an iPhone 15 Pro on iOS 27; wheel-speed dead reckoning in tunnels remains unverified. Broader head-unit and iOS compatibility is not guaranteed. The HUD firmware scope and cleanup limits are documented in [BYD navigation](docs/BYD_NAVIGATION.md).
+### 2. 解决安装与解析包失败问题
+- **双重签名机制 (v1 JAR + v2 APK Signature)**：
+  - 上游原版通常仅打 v2 签名，导致 Android 4.4 / 6.0 老车机安装时直接提示“无法解析安装包”。
+  - 本项目采用生产签名证书，同时生成 v1 与 v2 签名，满足旧版 Android 的签名格式要求。具体安装和覆盖升级结果见专项验证记录。
 
-## What’s new in v0.2.46-t32.2 (this fork)
+### 3. 全架构 CPU 支持 (包含 32 位老车机芯片)
+- **原生编译 4 种 CPU 架构**：包括 `armeabi-v7a` (32位 ARM)、`x86` (32位 Intel)、`arm64-v8a`、`x86_64`。
+- **提供 32 位车机所需的 ARMv7 原生库**。这解决缺少该架构库的问题，不代表 T3 / AC8227L / 展讯 / 联发科所有固件的 USB、蓝牙和解码器均已实测。
 
-- **Choose-iPhone list via the vendor AnwPhoneLink service**: on head units that hide the framework Bluetooth adapter (HSAE NTDA3), "Choose iPhone" queries the MCU's paired devices over a read-only Binder transaction and shows them for picking; manual MAC entry stays as the fallback.
-- **Stop the iPod service on USB (experimental)**: stops `com.hsae.ipod` when an iPhone is found, so it no longer grabs the USB interface before CarPlay connects; `am force-stop` on rooted units, `killBackgroundProcesses` otherwise. Off by default; applies at the next USB connection.
-- **Issue #134 fixes**: Conscrypt-native frame decryption (1.2–5.9 ms/frame), durable crash records that survive a restart, the settings-overlay crash fix, and the iAP2 peer-silence reset that now also requires AirPlay media to have gone quiet — the upstream author ported this fix into the official v0.2.63 (`port(winkinwong)`).
-- **Exit-session crash fix**: leaving CarPlay no longer kills the whole app process (a `RejectedExecutionException` in the dark-mode sync tore down the VPN/TUN state and dropped the next USB connect); startup black-screen grace period for slow decoder configuration; AirPlay listener IPv6 scope hardening (`/proc/net/if_inet6`); touch MOVE coalescing; the in-app update check now targets this fork's releases.
+### 4. 内置离线 MFi 认证证书
+- 独立安装包构建会带入本地私有认证材料，无需配置外部认证服务器。该身份是实验性的，本地签名成功并不能保证 iPhone 接受，也不是 Apple 认证。
 
-See [release notes](docs/RELEASE-NOTES-NEXT.md), [validation](docs/VALIDATION.md) and the [v0.2.46-t32.1 notes](docs/RELEASE-NOTES-0.2.46-t32.1.md) for details; general stutter, calls/Siri, decoder and model-specific reports still need current-device evidence.
+### 5. USB 底层连接优化与驱动冲突解决
+- **自动驱动脱钩 (解决 `iPhone USB configuration is busy` / errno 16)**：底层 C 语言驱动层在切换 Configuration 6 遇到 `EBUSY` 时，自动探测并执行 `USBDEVFS_DISCONNECT` 解绑内核冲突驱动，并自动重试。
+- **全志 T3 等芯片专属单 fd 共享**：USBMUX 与 NCM 数据通道共用已授权的底层设备描述符，避免二次 `openDevice` 导致内核抛出 `ENOENT` / `EBUSY`。
 
-If a problem remains, reproduce it on **v0.2.46-t32.2**, then use **Settings → Diagnostics → Save diagnostic report**. Android 10+ normally saves to **Downloads/DiPlay**; Android 9 uses the document picker. If unavailable, use **View report** or **Share** from the confirmation, which identifies external/private fallback storage. Review the `.txt` and add it to a matching [existing issue](https://github.com/winkinwong/DiPlay-Legacy-Android-T32/issues), or [create one](https://github.com/winkinwong/DiPlay-Legacy-Android-T32/issues/new/choose). Include vehicle/head-unit model, exact firmware and Android, phone/iOS, connection backend, relevant settings, steps and failure time. Reports are shared only when you choose; never post your hotspot password.
+### 6. 东风日产等搭载航盛定制协议栈车机深度适配 (HSAE P170/P660)
+- **航盛私有蓝牙服务 AIDL 深度适配**：支持日产逍客、轩逸、奇骏、天籁等搭载的航盛专用蓝牙栈（`com.hsae.bluetoothservice` 与 `com.anwsdk.service`），突破原生 AOSP RFCOMM Socket 读超时断连限制 (`IOException: read failed ... ret: -1`)。
+- **混合蓝牙适配架构 (Hybrid Bluetooth Adapter)**：运行时动态探测航盛服务，在非日产设备上 100% 干净回退至标准 Android 蓝牙，做到对所有平台透明无感。
+- **Linux 4.9 内核热点 IPv6 路由黑洞修复**：解决日产定制 Android 9 内核下 link-local IPv6 导致 iPhone 热点连接“正在搜索设备”卡死的问题，优先采用稳定 IPv4 握手。
+- **AudioTrack 兼容防护**：针对定制系统 `AudioTrack.getAudioAttributes()` 调用异常添加保护，防止音频通道初始化崩溃。
 
-## Documentation
+---
 
-[Existing Wi-Fi / Same LAN](docs/EXISTING_WIFI.md) keeps the iPhone and head unit
-on an external router. See the guide for setup, build requirements and the
-BYD DiLink 4.0 / Android 10 clean-install validation result.
+## 安装与升级重要说明
 
-- [Install and connect](docs/INSTALL.md)
-- [Compatibility and troubleshooting](docs/COMPATIBILITY.md)
-- [Smooth wireless CarPlay](docs/SMOOTH_WIRELESS.md)
-- [Privacy and diagnostic reports](docs/PRIVACY.md)
-- [Build from source](docs/BUILD.md) — select `mobile` for the main DiPlay app; `maphost` is a map sample.
-- [Validation](docs/VALIDATION.md)
-- [Release notes](CHANGELOG.md)
-- [Credits and licenses](docs/THIRD_PARTY_NOTICES.md)
+> [!IMPORTANT]
+> **必须先卸载旧版本！**
+> 
+> 由于 Android 系统的安全规范，不同作者构建的 APK 签名证书各不相同：
+> 1. 上游原版、第三方修改版与本项目的 **Release 签名私钥不同**。
+> 2. 如果您的车机上之前安装过其他版本的 DiPlay，直接安装本项目 APK 会被系统提示 **“签名冲突 / 无法安装 / 与已安装应用签名不一致”**。
+> 3. **解决方法**：请在车机【应用管理】中**完全卸载旧版 DiPlay**，然后再安装本项目的最新 Release 安装包。以后升级本项目的后续版本可直接覆盖安装。
 
-The app and release website are available in English, Arabic, Russian, Ukrainian, Spanish, Simplified Chinese and Traditional Chinese (Taiwan). Traditional Chinese uses Taiwan wording; the app also recognizes Hong Kong/Macao and explicit Hant selections without claiming separate regional translations. Choose the app language in Settings; on Android 13+, it stays synchronized with Android’s per-app language setting.
+> [!TIP]
+> **车机真实 Android 版本检测（排查安装解析失败）**：
+> 很多老款后装/改装车机在系统界面显示的“Android 10/11/12”存在商家虚标（实测底层常为 Android 4.4、5.1 或 6.0 深度魔改）。
+> 如果您在安装时提示 **“解析程序包出现问题”** 或安装失败，可以使用这位开发者提供的车机版本检测工具查看真实的 Android 系统版本与 API Level：
+> 👉 **[headunit-version-inspector (车机版本检测)](https://github.com/493330227-wq/headunit-version-inspector)**
 
-## Source and credits
+---
 
-Based on [xcertplay](https://github.com/shilapi/xcertplay), GPL-3.0. The home/settings UI and website adapt [DiAuto](https://github.com/shihabal3amri/DiAuto), AGPL-3.0; that license is included in `docs/licenses`. Preserve those notices when distributing modifications. CarPlay and its icon belong to Apple Inc.; NISSAN, X-Trail and 奇骏 are trademarks of Nissan Motor Co., Ltd.; no Apple, BYD or Nissan affiliation or endorsement is implied.
+## 连接使用与排查建议
 
-This repository starts with a clean public source snapshot. Local research, tester reports and release-signing secrets are excluded. The complete source corresponding to the APK is provided with every release; experimental runtime identity assets are described separately in the build instructions and notices.
+### 有线 (USB) 连接
+1. **排查原厂投屏软件占用**：
+   - 很多老款车机（如全志 T3、亿连车机）出厂自带“亿连”、“CarLife”、“Zlink”等后台守护进程。这些程序开机后会抢先霸占 iPhone 的 USB 接口。
+   - 建议在车机【设置】→【应用管理】中，将原厂的“亿连”或“CarLife”点击**【强行停止】**（或关闭其自启动权限）。
+2. **连接步骤**：
+   - 拔下 iPhone 数据线；
+   - 打开 DiPlay 进入等待连接界面；
+   - 将 iPhone 插入车机主 USB 数据口（支持互联的数据口，非仅供电口）；
+   - iPhone 弹出“信任此电脑”时点击**【信任】**。
 
-## Community & Feedback
+### 无线连接
+- 支持 车机热点（Car Hotspot）、Wi-Fi Direct 以及 局域网（Same LAN）三种模式。
+- 在部分不支持蓝牙 BLE Scanning 的老车机上，可在设置中手动填入车机蓝牙 MAC 地址以完成握手配对。
 
-- **Issues & Discussions**: Feel free to discuss questions and issues in [this repository's GitHub Issues](https://github.com/winkinwong/DiPlay-Legacy-Android-T32/issues). We will reply whenever time permits. Upstream questions: [upstream Issues](https://github.com/programmerguohuajing/DiPlay-Legacy-Android/issues).
-- **Check Real Android OS Version**: If installation fails (e.g. "There was a problem parsing the package"), your aftermarket head unit may have a spoofed system version (such as fake Android 10/11/12 on top of real Android 4.4/5.1). You can use this head unit inspection tool provided by [@493330227-wq](https://github.com/493330227-wq) to check your genuine Android version and API level:  
-  👉 **[headunit-version-inspector](https://github.com/493330227-wq/headunit-version-inspector)**
-- **Attach Diagnostic Logs**: When reporting a specific problem, attaching detailed diagnostic logs (via **Settings → Diagnostics → Save diagnostic report**, automatically exported to USB/SD cards since v0.2.27) and environment details (head-unit model, Android version, iPhone/iOS version) is strongly recommended.
-- **Contributions Welcome**: Pull Requests (PRs) from experienced developers are warmly welcomed to help improve compatibility across various legacy automotive hardware!
-- ⭐ **Support**: If this project is helpful to you, please give it a **Star**!
+---
 
-#   D i P l a y - T 3 2  
- 
+## 硬件适配与安装包推荐
+
+| 安装包类型 | 适用设备 | 说明 |
+| :--- | :--- | :--- |
+| **通用版 (Universal)** | 各类车机均可使用 | 内置全架构 so，适合不清楚芯片架构的用户 |
+| **ARMv7 专版 (armeabi-v7a)** | 全志 T3、AC8227L、展讯等 32 位老车机 | 体积精简 60% 以上，降低 4.4 系统 Dalvik 内存开销 |
+| **x86 专版** | Intel 凌动 / x86 架构 Android 车机 | 解决 Issue #18 反馈的 x86 车机兼容 |
+
+---
+
+## 问题反馈与交流讨论
+
+- **Issues 讨论**：如果遇到任何问题，欢迎在 [本仓库 Issues](https://github.com/winkinwong/DiPlay-Legacy-Android-T32/issues) 中发帖讨论；上游原版的问题与讨论见 [上游 Issues](https://github.com/programmerguohuajing/DiPlay-Legacy-Android/issues)。
+- **提供日志**：遇到具体问题时，**最好贴出详细的运行日志或诊断报告**，以便快速排查定位问题：
+  1. 打开 DiPlay【设置】→【诊断】→【保存诊断报告】（v0.2.27 起已支持自动同步写入插上的 U 盘及 SD 卡根目录 `/mnt/sdcard/DiPlay/`）。
+  2. 将导出的 `.txt` 诊断报告或相关截图/崩溃信息附在 Issue 描述中。
+  3. 注明车机芯片型号、实际 Android 系统版本、iPhone 型号及 iOS 版本。
+- **欢迎提交 PR**：老车机硬件型号繁多、ROM 深度定制，欢迎有能力的开发者提交 Pull Request (PR) 共同完善兼容支持！
+- ⭐ **点赞支持**：如果这个项目对你的老车机有所帮助，请顺手帮我点个 **Star**，感谢大家的支持与鼓励！
+
+---
+
+## 开源协议与鸣谢
+
+- 基于 [xcertplay](https://github.com/shilapi/xcertplay) (GPL-3.0) 与 [shihabal3amri/DiPlay](https://github.com/shihabal3amri/DiPlay) 开发。
+- UI 交互衍生自 [DiAuto](https://github.com/shihabal3amri/DiAuto) (AGPL-3.0)。
+- CarPlay 为 Apple Inc. 的注册商标；NISSAN、X-Trail、奇骏为日产自动车株式会社的注册商标，本项目与其无任何关联，提及仅用于说明适配车型。本项目仅供技术学习与车载兼容性研究。
