@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.library'
+}
+android {
+    namespace = 'com.shilapi.xcertplay.shared'
+    compileSdk = 37
+
+    defaultConfig {
+        minSdk = 19
+        targetSdk = 37
+        multiDexEnabled true
+
+        ndk {
+            // Trimmed build: 2020 X-Trail NTDA3 (i.MX6Q) is 32-bit ARMv7 only.
+            abiFilters 'armeabi-v7a'
+        }
+
+        externalNativeBuild {
+            ndkBuild {
+                arguments 'APP_PLATFORM=android-19'
+                if (org.gradle.internal.os.OperatingSystem.current().isWindows()) {
+                    arguments 'HOST_OS=windows'
+                }
+            }
+        }
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    // NDK r25c is the last supported toolchain that still targets Android 4.4 (API 19).
+    ndkVersion = '25.2.9519653'
+    externalNativeBuild {
+        ndkBuild {
+            path = file('src/main/jni/Android.mk')
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+        coreLibraryDesugaringEnabled true
+    }
+}
+dependencies {
+    coreLibraryDesugaring libs.desugar.jdk.libs
+    implementation 'androidx.annotation:annotation:1.7.1'
+    implementation libs.bouncycastle
+    api 'org.conscrypt:conscrypt-android:2.5.2'
+    testImplementation 'org.conscrypt:conscrypt-openjdk-uber:2.5.2'
+    implementation libs.jmdns
+    testImplementation libs.junit
+    testImplementation 'org.robolectric:robolectric:4.17'
+}
