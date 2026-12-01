@@ -71,12 +71,18 @@ adb install NiPlay-v0.2.46-t32.7-trim2-nissan-t32.apk
 
 ---
 
-## 4. 离线源码编译说明（可选）
-如果需要可以禁用一些系统组件，运行更丝滑
+## 系统优化（可选）
+   - 如果需要可以禁用一些系统组件，运行更丝滑
 ```bash
-adb.exe shell "pm disable com.hsae.d531mc.logservice; pm disable com.szlanyou.appstore; pm disable com.szlanyou.appstoreupdate; am force-stop com.hsae.d531mc.logservice; am force-stop com.szlanyou.appstore; am force-stop com.szlanyou.appstoreupdate"
+adb shell "pm disable com.hsae.d531mc.logservice; pm disable com.szlanyou.appstore; pm disable com.szlanyou.appstoreupdate; am force-stop com.hsae.d531mc.logservice; am force-stop com.szlanyou.appstore; am force-stop com.szlanyou.appstoreupdate"
 ```
 将 window_animation_scale、transition_animation_scale、animator_duration_scale 设为 0（或 0.5），减少双核 CPU 和 GPU 的动画渲染开销。
+   -禁用系统过度动画，流畅度加一
+   ```bash
+  adb shell "settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0"
+   ```
+## 4. 离线源码编译说明（可选）
+
 如需自行从源码离线编译 Release APK，请准备以下本地文件（均已加入 `.gitignore`，不会提交到仓库）：
 
 1. **`local.properties`**：配置本地 Android SDK 路径，例如：
