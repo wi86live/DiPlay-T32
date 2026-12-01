@@ -77,7 +77,8 @@ adb install NiPlay-v0.2.46-t32.7-trim2-nissan-t32.apk
 adb shell "pm disable com.hsae.d531mc.logservice; pm disable com.szlanyou.appstore; pm disable com.szlanyou.appstoreupdate; am force-stop com.hsae.d531mc.logservice; am force-stop com.szlanyou.appstore; am force-stop com.szlanyou.appstoreupdate"
 ```
 将 window_animation_scale、transition_animation_scale、animator_duration_scale 设为 0（或 0.5），减少双核 CPU 和 GPU 的动画渲染开销。
-   -禁用系统过度动画，流畅度加一
+   
+-禁用系统过度动画，流畅度加一
    ```bash
   adb shell "settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0"
    ```
