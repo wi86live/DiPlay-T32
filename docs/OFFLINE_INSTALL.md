@@ -28,6 +28,12 @@ adb uninstall com.shihab.diplay
 adb uninstall com.kdd.wisdomeyes
 adb shell "rm -rf /data/data/com.shihab.diplay /data/user/0/com.shihab.diplay"
 ```
+禁用原车 `iPod`（`iPod USB服务`）防止和DiPlay抢占手机USB：
+
+```bash
+adb.exe shell "su -c 'pm disable com.hsae.d531mc.ipod'"
+adb.exe shell "su -c 'pm disable com.hsae.ipod'"
+```
 
 > 若电脑端存在多个 ADB 设备或无序列号设备，可先运行 `adb devices -l` 查看 `transport_id`，并使用 `adb -t <id> ...` 指定目标车机。
 
